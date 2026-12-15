@@ -182,6 +182,7 @@ body {
 }
 
 .sidebar-header {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -195,6 +196,8 @@ body {
 }
 
 .param-groups {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 8px;
   display: flex;
@@ -203,6 +206,7 @@ body {
 }
 
 .accordion {
+  flex-shrink: 0;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 7px;

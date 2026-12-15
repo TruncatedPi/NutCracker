@@ -39,6 +39,9 @@ test('Both Metric (3+6 mm) and Imperial (1/8"+1/4") presets pass all 6 validatio
 });
 
 test('Overlay material toggle switches Acrylic vs Plywood & reverse-UV mirror defaults cleanly', () => {
+  assert.equal(DEFAULT_PARAMS.overlayMaterial, 'plywood');
+  assert.equal(DEFAULT_PARAMS.reverseUvMirror, false);
+
   const acrylic = applyOverlayMaterialPreset(DEFAULT_PARAMS, 'acrylic');
   assert.equal(acrylic.overlayMaterial, 'acrylic');
   assert.equal(acrylic.reverseUvMirror, true);

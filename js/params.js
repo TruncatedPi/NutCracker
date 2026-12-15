@@ -65,11 +65,11 @@ export const DEFAULT_PARAMS = {
   baseDepth: 140,            // mm, base plate depth
 
   // 4. 3 mm Printed Overlays & Laser / Photoshop Export
-  overlayMaterial: 'acrylic', // 'acrylic' | 'plywood' (visual & UV mirror default)
+  overlayMaterial: 'plywood', // 'acrylic' | 'plywood' (visual & UV mirror default)
   overlayThick: 3.0,          // mm, laser-cut clear acrylic or Baltic birch thickness
   includeTunicOverlay: true,  // bool, uncheck when dressing in fabric 18" doll clothes
   laserKerf: 0.15,            // mm, laser kerf compensation (+kerf/2 outer, -kerf/2 inner)
-  reverseUvMirror: true,      // bool, horizontally mirror print/cut sheets for reverse-acrylic UV
+  reverseUvMirror: false,     // bool, horizontally mirror print/cut sheets for reverse-acrylic UV
   printBleedMm: 1.5,          // mm, full-color bleed outside cutline on Photoshop artwork layer
   uvPrintDpi: 360,            // 360 or 720 DPI Photoshop / UV flatbed PNG export
 
