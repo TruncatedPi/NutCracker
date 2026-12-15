@@ -1,0 +1,13 @@
+{
+  "name": "soldier-nutcracker-cad",
+  "version": "1.0.0",
+  "description": "Parametric 3D Designer & 2D Fabrication Exporter for a heavy-duty child-safe Soldier Nutcracker",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  }
+}

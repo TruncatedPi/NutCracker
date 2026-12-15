@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soldier Nutcracker CAD — Parametric 3D Designer &amp; 2D Fabrication Exporter</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top CAD Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">NC</div>
+        <div>
+          <h1>Soldier Nutcracker CAD</h1>
+          <span class="subtitle">Simplified Closed-Loop Steel Cassette • 304 SS Jaws • 3 mm Printed Overlays • 18" Doll Scale</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="view-3d" role="tab" aria-selected="true">3D Assembly</button>
+        <button class="tab-btn" data-tab="view-2d" role="tab" aria-selected="false">2D Nested Sheets</button>
+        <button class="tab-btn" data-tab="view-bom" role="tab" aria-selected="false">Shop Packet &amp; BOM</button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btn-save-json" class="btn btn-secondary" title="Save parameter state (.json)">Save JSON</button>
+        <label class="btn btn-secondary file-btn" title="Load parameter state (.json)">
+          Load JSON
+          <input id="input-load-json" type="file" accept=".json,application/json" hidden />
+        </label>
+        <button id="btn-dl-all-dxf" class="btn btn-primary" title="Download combined steel + SS DXF R12">Export Steel DXF</button>
+        <button id="btn-dl-ps-pair-top" class="btn btn-accent" title="Download Photoshop Layer 1 (Outline) + Layer 2 (Print Art) PNGs">Export PS 2-Layer PNGs</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Parametric Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span>Parameters &amp; Toggles</span>
+          <button id="btn-reset-defaults" class="btn-link">Reset Defaults</button>
+        </div>
+        <div id="param-groups" class="param-groups"></div>
+      </aside>
+
+      <!-- Center Viewport Area -->
+      <main class="stage">
+        <!-- 3D Assembly Tab -->
+        <section id="view-3d" class="tab-panel active">
+          <div id="viewport-3d" class="viewport-3d"></div>
+
+          <!-- Top HUD Row (Layer Visibility + Camera Presets) -->
+          <div class="hud-top">
+            <div class="layer-toggles">
+              <label class="chip-toggle"><input type="checkbox" data-vis="steel" checked /><span>Steel Core</span></label>
+              <label class="chip-toggle"><input type="checkbox" data-vis="jaws" checked /><span>304 SS Jaws</span></label>
+              <label class="chip-toggle"><input type="checkbox" data-vis="overlays" checked /><span>3 mm Overlays</span></label>
+              <label class="chip-toggle"><input type="checkbox" data-vis="fasteners" checked /><span>Fasteners</span></label>
+              <label class="chip-toggle"><input type="checkbox" data-vis="cheekXray" /><span>Cheek X-Ray</span></label>
+              <label class="chip-toggle"><input type="checkbox" data-vis="doll" /><span>18" Doll Envelope</span></label>
+              <label class="chip-toggle"><input type="checkbox" data-vis="nut" checked /><span>Test Walnut</span></label>
+            </div>
+
+            <div class="cam-pills">
+              <button class="pill-btn" data-cam="iso">Iso</button>
+              <button class="pill-btn" data-cam="front">Front</button>
+              <button class="pill-btn" data-cam="side">Side Cut</button>
+              <button class="pill-btn" data-cam="rear">Rear Grip</button>
+              <button class="pill-btn" data-cam="mouth">Jaw Close-up</button>
+            </div>
+          </div>
+
+          <!-- Bottom-left Simulation HUD -->
+          <div class="hud-bottom">
+            <div class="sim-card">
+              <div class="sim-row">
+                <label for="slider-squeeze">Squeeze Simulation</label>
+                <div class="sim-controls">
+                  <button id="btn-play-squeeze" class="btn-mini">Play</button>
+                  <span id="squeeze-readout" class="mono-val">0% Open</span>
+                </div>
+              </div>
+              <input id="slider-squeeze" type="range" min="0" max="100" step="1" value="0" />
+              <div id="live-jaw-readout" class="sim-sub">Gap F/R: 40.0 / 16.2 mm • Span: 86.7 mm</div>
+            </div>
+
+            <div class="sim-card">
+              <div class="sim-row">
+                <label for="slider-explode">Exploded View</label>
+                <span id="explode-readout" class="mono-val">0%</span>
+              </div>
+              <input id="slider-explode" type="range" min="0" max="100" step="1" value="0" />
+              <div class="sim-sub">Separates subassemblies along assembly axes</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2D Nested Sheets Tab -->
+        <section id="view-2d" class="tab-panel">
+          <div class="sheet-toolbar">
+            <div class="sheet-tabs" id="sheet-tabs">
+              <button class="sheet-tab active" data-sheet="steel_heavy">6 mm Steel</button>
+              <button class="sheet-tab" data-sheet="steel_thin">3 mm Steel</button>
+              <button class="sheet-tab" data-sheet="ss304_jaw">3 mm 304 SS</button>
+              <button class="sheet-tab" data-sheet="overlay_3mm">3 mm Acrylic (UV)</button>
+            </div>
+
+            <div class="sheet-actions">
+              <div class="ps-layer-switch" id="ps-layer-switch">
+                <button class="ps-view-btn active" data-psview="both">Both Layers</button>
+                <button class="ps-view-btn" data-psview="outline">PS Layer 1: Outline</button>
+                <button class="ps-view-btn" data-psview="artwork">PS Layer 2: Print Art</button>
+              </div>
+              <button id="btn-fit-2d" class="btn btn-secondary">Fit View</button>
+              <button id="btn-dl-sheet-dxf" class="btn btn-primary">Download Sheet DXF (R12)</button>
+              <button id="btn-dl-ps-pair" class="btn btn-accent">Download PS Pair (2 PNGs)</button>
+              <button id="btn-dl-ps-outline" class="btn btn-secondary">Outline PNG</button>
+              <button id="btn-dl-ps-artwork" class="btn btn-secondary">Print Art PNG</button>
+              <button id="btn-dl-sheet-svg" class="btn btn-secondary">Layered SVG</button>
+            </div>
+          </div>
+
+          <div id="sheet-meta" class="sheet-meta"></div>
+
+          <div class="sheet-stage-wrap">
+            <div id="sheet-viewport" class="sheet-viewport" title="Scroll to zoom, drag to pan"></div>
+            <div class="sheet-legend">
+              <span><i class="swatch sw-outer"></i> CUT_OUTER / Outline PNG (#ff0055)</span>
+              <span><i class="swatch sw-inner"></i> CUT_INNER (Dogbone Slots)</span>
+              <span><i class="swatch sw-pilot"></i> DRILL_PILOT / M3 Holes</span>
+              <span><i class="swatch sw-uv"></i> Registration Fiducials (50 mm CAL)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shop Packet & BOM Tab -->
+        <section id="view-bom" class="tab-panel">
+          <div class="packet-toolbar">
+            <h2>Fabrication Shop Packet &amp; Hardware BOM</h2>
+            <div class="packet-actions">
+              <button id="btn-print-packet" class="btn btn-secondary">Print Shop Packet</button>
+              <button id="btn-dl-packet-json" class="btn btn-primary">Download Shop JSON</button>
+            </div>
+          </div>
+          <div id="packet-content" class="packet-content"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Live Engineering Validation Bar -->
+    <footer class="validation-bar" id="validation-bar"></footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
